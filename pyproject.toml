@@ -28,6 +28,7 @@ dependencies = [ "anndata", "flowio>=1.4,<2", "numpy", "pandas" ]
 optional-dependencies.docs = [
     "ipython",
     "nbsphinx",
+    "scanpy>=1.11.5",
     "sphinx",
     "sphinx-autoapi",
     "sphinx-autodoc-typehints",

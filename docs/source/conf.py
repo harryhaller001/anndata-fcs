@@ -55,6 +55,9 @@ exclude_patterns = [
     "_build",
     "Thumbs.db",
     ".DS_Store",
+    # downloaded example data used by notebooks
+    "**/*.h5",
+    "*.h5",
 ]
 
 # Generate the API documentation when building
