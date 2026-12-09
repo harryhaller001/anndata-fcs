@@ -67,7 +67,3 @@ hatch run docs:build
 ## License
 
 MIT
-
-## Citation
-
-> t.b.a

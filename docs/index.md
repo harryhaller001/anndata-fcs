@@ -35,6 +35,5 @@ api.md
 
 changelog.md
 contributing.md
-citation.md
 references.md
 ```
