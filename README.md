@@ -5,19 +5,17 @@
 ![PyPI - License](https://img.shields.io/pypi/l/anndata-fcs)
 ![PyPI - Python Version](https://img.shields.io/pypi/pyversions/anndata-fcs)
 
-
 Converting between FCS files and `AnnData` objects without losing metadata. Per-channel FCS keywords are stored as `var`
-columns (`$PnS`, `$PnR`, ...) and global keywords in `uns["fcs"]`, and `obs` and `var` of `AnnData` objects are embedded
+columns (`$PnS`, `$PnR`, …) and global keywords in `uns["fcs"]`, and `obs` and `var` of `AnnData` objects are embedded
 in FCS files. For reading and writing FCS files, `anndata-fcs` uses the `flowio` package.
 
-### Get started
+## Get started
 
 You can install `anndata-fcs` with `uv`:
 
 `uv add anndata-fcs`
 
-
-### Example
+## Example
 
 ```python
 from anndata_fcs import read_fcs, write_fcs
@@ -29,8 +27,7 @@ adata = read_fcs("input.fcs")
 write_fcs("output.fcs", adata)
 ```
 
-
-### Development
+## Development
 
 Clone the repository, install [hatch](https://hatch.pypa.io/) and the git hooks:
 
@@ -60,14 +57,13 @@ hatch check --fix
 hatch run docs:build
 ```
 
-### Dependencies
+## Dependencies
 
 - `flowio>=1.4` (Documentation: https://flowio.readthedocs.io/en/latest)
 - `anndata` (Documentation: https://anndata.readthedocs.io/en/latest)
 - `numpy`
 - `pandas`
 
-
-### License
+## License
 
 MIT
