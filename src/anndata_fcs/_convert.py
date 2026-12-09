@@ -345,7 +345,7 @@ def _is_missing(value: object) -> bool:
     if value is None:
         return True
     try:
-        return bool(pd.isna(value))  # ty: ignore[no-matching-overload]
+        return bool(pd.isna(value))
     except (TypeError, ValueError):
         return False
 
