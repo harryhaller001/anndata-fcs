@@ -32,38 +32,32 @@ write_fcs("output.fcs", adata)
 
 ### Development
 
-Install development version of `anndata-fcs` with `git`:
-
-`git clone https://github.com/harryhaller001/anndata-fcs.git`
-
-
-To setup development environment create python virtual environment:
+Clone the repository, install [hatch](https://hatch.pypa.io/) and the git hooks:
 
 ```bash
-uv venv
+git clone https://github.com/harryhaller001/anndata-fcs.git
+cd anndata-fcs
+uv tool install hatch
+uvx prek install
 ```
 
-
-Use `make` to setup dependencies:
-
-```bash
-make install
-```
-
-Run checks with `make`:
+Development tasks run in hatch environments defined in `pyproject.toml`:
 
 ```bash
-# Run all checks
-make check
+# Run unit tests with the newest supported Python version
+hatch test
 
-# Run formatting
-make format
-
-# Run unit testing with pytest
-make testing
+# Run unit tests with all supported Python versions, with coverage
+hatch test --all --cover
 
 # Run type checks with ty
-make typing
+hatch check types
+
+# Run linting and formatting
+hatch check --fix
+
+# Build the documentation
+hatch run docs:build
 ```
 
 ### Dependencies

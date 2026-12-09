@@ -10,7 +10,7 @@ import pytest
 from anndata import AnnData
 
 from anndata_fcs import FCSConversionWarning, _convert, read_fcs, write_fcs
-from test.conftest import LSR_II_FILENAME
+from tests.conftest import LSR_II_FILENAME
 
 
 @pytest.mark.parametrize("as_pathlike", [False, True])

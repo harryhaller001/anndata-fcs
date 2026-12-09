@@ -11,7 +11,7 @@ Installation
 .. _setuptools: https://pypi.org/project/setuptools/
 
 
-For installation of this package you need to have Python 3.11 or newer installed. You can install ``anndata-fcs`` with ``uv``::
+For installation of this package you need to have Python 3.12 or newer installed. You can install ``anndata-fcs`` with ``uv``::
 
     uv add anndata-fcs
 
@@ -19,37 +19,33 @@ For installation of this package you need to have Python 3.11 or newer installed
 Development
 -----------
 
-Install development version of `anndata-fcs` with::
+Install development version of ``anndata-fcs`` with::
 
-    git clone git+https://github.com/harryhaller001/anndata-fcs.git
-
-
-To setup development environment create python virtual environment::
-
-    uv venv
+    git clone https://github.com/harryhaller001/anndata-fcs.git
 
 
-Use `make` to setup dependencies::
+Install `hatch <https://hatch.pypa.io/>`_ and the git hooks::
 
-    make install
-
-    # activate pre-commit
-    pre-commit install
+    uv tool install hatch
+    uvx prek install
 
 
-Run checks with `make`::
+Development tasks run in hatch environments defined in ``pyproject.toml``::
 
-    # Run all checks
-    make check
+    # Run unit tests with the newest supported Python version
+    hatch test
 
-    # Run formatting
-    make format
-
-    # Run unit testing with pytest
-    make testing
+    # Run unit tests with all supported Python versions, with coverage
+    hatch test --all --cover
 
     # Run type checks with ty
-    make typing
+    hatch check types
+
+    # Run linting and formatting
+    hatch check --fix
+
+    # Build the documentation
+    hatch run docs:build
 
 
 Dependencies

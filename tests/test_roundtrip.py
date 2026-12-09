@@ -13,7 +13,7 @@ from anndata import AnnData, read_h5ad
 
 from anndata_fcs import FCSConversionWarning, read_fcs, write_fcs
 from anndata_fcs._schema import KEYWORD_PREFIX, STRUCTURAL_KEYWORDS
-from test.conftest import to_flowdata
+from tests.conftest import to_flowdata
 
 # Set on every write to mark the file as a modified copy (FCS 3.1)
 MODIFICATION_KEYWORDS = frozenset({"originality", "last_modified"})

@@ -10,7 +10,7 @@ from scipy import sparse
 
 from anndata_fcs import FCSConversionWarning, _convert, read_fcs, write_fcs
 from anndata_fcs._schema import KW_OBS, KW_SCHEMA, STRUCTURAL_KEYWORDS
-from test.conftest import to_flowdata
+from tests.conftest import to_flowdata
 
 
 def test_read_fcs_float(lsr_ii_fdata: flowio.FlowData) -> None:

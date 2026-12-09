@@ -1,16 +1,16 @@
 [build-system]
-build-backend = "uv_build"
-requires = [ "uv-build>=0.9.28,<0.10" ]
+build-backend = "hatchling.build"
+requires = [ "hatchling" ]
 
 [project]
 name = "anndata-fcs"
 version = "0.3.0"
 description = "Converting between FCS files and AnnData objects with consistent metadata."
-readme = { file = "README.md", content-type = "text/markdown" }
+readme = "README.md"
 license = { file = "LICENSE" }
 maintainers = [ { name = "harryhaller001", email = "harryhaller001@gmail.com" } ]
 authors = [ { name = "harryhaller001", email = "harryhaller001@gmail.com" } ]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
@@ -18,15 +18,35 @@ classifiers = [
     "Natural Language :: English",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Typing :: Typed",
 ]
-dependencies = [ "anndata", "flowio>=1.4,<2", "numpy", "pandas" ]
-optional-dependencies.docs = [
+dependencies = [
+    "anndata",
+    "flowio>=1.4,<2",
+    "numpy",
+    "pandas",
+    # for debug logging (referenced from the issue template)
+    "session-info2",
+]
+urls.Documentation = "https://harryhaller001.github.io/anndata-fcs/"
+urls.Homepage = "https://github.com/harryhaller001/anndata-fcs"
+urls.Source = "https://github.com/harryhaller001/anndata-fcs"
+
+[dependency-groups]
+dev = [
+    "twine>=4.0.2",
+]
+test = [
+    "coverage>=7.10",
+    "pytest>=9",
+]
+doc = [
+    "ipykernel",
     "ipython",
+    "ipywidgets",
     "nbsphinx",
     "scanpy>=1.11.5",
     "sphinx",
@@ -34,31 +54,55 @@ optional-dependencies.docs = [
     "sphinx-autodoc-typehints",
     "sphinx-book-theme",
 ]
-optional-dependencies.test = [
-    "ipykernel",
-    "ipython",
-    "ipywidgets",
+typecheck = [
     "pandas-stubs",
-    "pre-commit",
-    "pytest",
-    "pytest-cov>=7",
-    "ruff",
-    "scanpy",
-    "twine",
     "ty",
 ]
-urls.Documentation = "https://harryhaller001.github.io/anndata-fcs/"
-urls.Source = "https://github.com/harryhaller001/anndata-fcs"
+
+[tool.hatch]
+# `/tests/**` instead of `/tests`: the test data is un-ignored in .gitignore, which hatch would include otherwise
+build.targets.sdist.exclude = [ "/docs", "/tests/**" ]
+envs.default.installer = "uv"
+envs.default.dependency-groups = [ "dev" ]
+envs.docs.scripts.build = "sphinx-build -M html docs/source docs/_build {args}"
+envs.docs.scripts.clean = "git clean -fdX -- {args:docs}"
+envs.docs.scripts.doctest = [
+    "sphinx-build -M doctest docs/source docs/_build {args}",
+    "sphinx-build -M coverage docs/source docs/_build {args}",
+]
+envs.docs.scripts.open = "python -m webbrowser -t docs/_build/html/index.html"
+envs.docs.dependency-groups = [ "doc" ]
+envs.hatch-check-code.dependencies = [ "prek" ]
+envs.hatch-check-code.scripts.lint-check = "echo 'try `hatch check code --fix`'; false"
+envs.hatch-check-code.scripts.lint-fix = "prek run -a --no-group=format --no-group=typecheck"
+envs.hatch-check-fmt.dependencies = [ "prek" ]
+envs.hatch-check-fmt.scripts.format-check = "echo 'try `hatch check fmt --fix`'; false"
+envs.hatch-check-fmt.scripts.format-fix = "prek run -a --group=format --no-group=typecheck"
+envs.hatch-check-types.scripts.check = [ "ty check" ]
+envs.hatch-check-types.dependency-groups = [ "typecheck", "test" ]
+envs.hatch-test.matrix = [
+    # Test the lowest and highest supported Python versions with normal deps
+    { deps = [ "stable" ], python = [ "3.12", "3.14" ] },
+    # Test the newest supported Python version also with pre-release deps
+    { deps = [ "pre" ], python = [ "3.14" ] },
+]
+# If the matrix variable `deps` is set to "pre",
+# set the environment variable `UV_PRERELEASE` to "allow".
+envs.hatch-test.overrides.matrix.deps.env-vars = [
+    { value = "allow", key = "UV_PRERELEASE", if = [ "pre" ] },
+]
+envs.hatch-test.dependency-groups = [ "dev", "test" ]
 
 [tool.ruff]
 line-length = 120
+src = [ "src" ]
 extend-include = [ "*.ipynb" ]
 format.docstring-code-format = true
 lint.select = [ "B", "BLE", "C4", "D", "E", "F", "I", "RUF100", "TID", "UP", "W" ]
 lint.ignore = [ "B008", "C408", "D100", "D104", "D105", "D107", "D203", "D213", "D400", "D401", "E501", "E731", "E741" ]
 lint.per-file-ignores."*/__init__.py" = [ "F401" ]
 lint.per-file-ignores."docs/*" = [ "I" ]
-lint.per-file-ignores."test/*" = [ "D" ]
+lint.per-file-ignores."tests/*" = [ "D" ]
 lint.pydocstyle.convention = "google"
 
 [tool.pyproject-fmt]
@@ -72,27 +116,24 @@ src.include = [ "docs", "src" ]
 src.exclude = [ "**/*.ipynb" ]
 
 [tool.pytest]
-ini_options.minversion = "7.0"
-ini_options.testpaths = [ "test" ]
-ini_options.python_files = "test_*.py"
-ini_options.addopts = [
-    "--import-mode=importlib",
-    "--cov=src/anndata_fcs",
-    "--cov-report=html:coverage_report",
-    "--cov-report=term",
+addopts = [
+    "--import-mode=importlib", # allow using test files with same name
 ]
-ini_options.xfail_strict = true
-ini_options.filterwarnings = [
+filterwarnings = [
     "error::anndata_fcs.FCSConversionWarning",
     "ignore:The 'future.infer_string' option is deprecated:DeprecationWarning",
 ]
-ini_options.log_format = "%(asctime)s %(levelname)s %(message)s"
-ini_options.log_date_format = "%Y-%m-%d %H:%M:%S"
-ini_options.log_level = "INFO"
+log_date_format = "%Y-%m-%d %H:%M:%S"
+log_format = "%(asctime)s %(levelname)s %(message)s"
+log_level = "INFO"
+minversion = "9.0"
+strict = true
+testpaths = [ "tests" ]
 
 [tool.coverage]
-run.source = [ "src/anndata_fcs" ]
-run.omit = [ "*/test/*" ]
+run.source = [ "anndata_fcs" ]
+run.omit = [ "**/test_*.py" ]
+run.patch = [ "subprocess" ]
 report.exclude_lines = [ "raise" ]
 report.ignore_errors = true
 html.directory = "coverage_report"
@@ -101,7 +142,6 @@ html.directory = "coverage_report"
 skip = [
     ".git",
     "src",
-    "test",
     "tests",
     "docs/api.md",
     "docs/api",

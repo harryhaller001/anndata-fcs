@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning][].
 ### Added
 
 - CITE-seq preprocessing tutorial in the documentation.
+- `session-info2` dependency for version information in bug reports.
+
+### Removed
+
+- Support for Python 3.11.
 
 [cookiecutter-scverse]: https://github.com/scverse/cookiecutter-scverse
 

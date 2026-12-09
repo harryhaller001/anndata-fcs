@@ -20,18 +20,13 @@ jobs:
                     enable-cache: true
                     python-version: "3.14"
 
-            # Install build dependencies
-            -   name: Install dependencies
-                run: |
-                    uv sync --locked --all-extras
-
             # Run build pipeline
             -   name: Build package
                 run: uv build
 
             # Check package
             -   name: Check package
-                run: uv run twine check --strict dist/*.whl
+                run: uvx twine check --strict dist/*
 
 
             # Publish package to pypi

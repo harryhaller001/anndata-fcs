@@ -25,8 +25,6 @@ jobs:
                 # https://github.com/actions/runner-images/issues/10636
                 include:
                     -   os: ubuntu-24.04
-                        python: "3.11"
-                    -   os: ubuntu-24.04
                         python: "3.12"
                     -   os: ubuntu-24.04
                         python: "3.13"
@@ -50,13 +48,13 @@ jobs:
             # Install dependencies from freeze
             -   name: Install dependencies
                 run: |
-                    uv sync --locked --all-extras --dev
+                    uv sync --group test --group typecheck
 
 
             # Linting package
             -   name: Format and Linting
                 run: |
-                    uv run ruff check
+                    uvx ruff check
 
 
             # Install package from setup.py and static code analysis
@@ -68,4 +66,5 @@ jobs:
             # Run unittest on installed package with coverage
             -   name: Unit testing with pytest
                 run: |
-                    uv run pytest --cov --junitxml=junit.xml -o junit_family=legacy
+                    uv run coverage run -m pytest --junitxml=junit.xml -o junit_family=legacy
+                    uv run coverage report

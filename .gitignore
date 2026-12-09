@@ -9,6 +9,7 @@ buck-out/
 
 # Compiled files
 .venv/
+uv.lock
 __pycache__/
 .*cache/
 *.egg-info/
@@ -31,7 +32,7 @@ coverage.xml
 
 # Local data: FCS files (except test data), downloaded datasets and exported figures
 *.fcs
-!/test/data/*.fcs
+!/tests/data/*.fcs
 *.h5
 *.pdf
 *.svg
