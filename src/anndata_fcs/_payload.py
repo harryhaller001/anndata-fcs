@@ -35,8 +35,10 @@ def _nullable_values(series: pd.Series) -> list[Any]:
 def encode_series(series: pd.Series) -> dict[str, Any]:
     """Encode a column as JSON compatible dictionary.
 
-    Raises:
-        UnsupportedValueError: If the dtype is not supported.
+    Raises
+    ------
+    UnsupportedValueError
+        If the dtype is not supported.
     """
     dtype = series.dtype
 
@@ -95,8 +97,9 @@ def decode_series(spec: Mapping[str, Any], index: pd.Index | None = None) -> pd.
 def encode_frame(frame: pd.DataFrame) -> tuple[dict[str, Any], list[str]]:
     """Encode a data frame including its index.
 
-    Returns:
-        tuple[dict[str, Any], list[str]]: Encoded frame and names of columns that could not be encoded.
+    Returns
+    -------
+    Encoded frame and names of columns that could not be encoded.
     """
     columns: list[list[Any]] = []
     skipped: list[str] = []

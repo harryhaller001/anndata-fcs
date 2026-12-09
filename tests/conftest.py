@@ -56,11 +56,16 @@ def write_int_fcs(
 ) -> bytes:
     """Write a minimal FCS 3.0 file with 16-bit integer data (not supported by flowio.create_fcs).
 
-    Args:
-        events: Event matrix (events x channels), stored as big endian uint16.
-        channels: Per-channel keywords as suffix -> value (``n`` is required, ``b`` is set to 16).
-        keywords: Additional global keywords.
-        analysis: Optional ANALYSIS segment keywords.
+    Parameters
+    ----------
+    events
+        Event matrix (events x channels), stored as big endian uint16.
+    channels
+        Per-channel keywords as suffix -> value (``n`` is required, ``b`` is set to 16).
+    keywords
+        Additional global keywords.
+    analysis
+        Optional ANALYSIS segment keywords.
     """
     delimiter = "/"
     header_size = 58

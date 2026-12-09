@@ -31,10 +31,6 @@ myst_substitutions = {
     "requires_python": info["Requires-Python"],
 }
 
-# The docstrings use the Google style
-napoleon_google_docstring = True
-napoleon_numpy_docstring = False
-
 intersphinx_mapping = intersphinx() | {
     "flowio": ("https://flowio.readthedocs.io/en/stable/", None),
 }

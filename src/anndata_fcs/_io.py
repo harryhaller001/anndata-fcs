@@ -32,23 +32,32 @@ def read_fcs(
       ``obs_names`` are taken from the event index channel, i.e. the positions of the events in the written AnnData
       object.
 
-    Note:
-        FlowIO closes file handles after reading them.
+    Parameters
+    ----------
+    filename
+        Path, binary file handle or FlowData instance. A FlowData instance is not modified and does not share memory
+        with the result.
+    preprocess
+        If ``True``, additionally store the event data with gain (``$PnG``), log (``$PnE``) and time (``$TIMESTEP``)
+        scaling applied in ``layers["preprocessed"]``. ``X`` and the keywords are not modified. The layer is derived
+        from ``X`` and the keywords, so :func:`write_fcs` does not write it.
+    **flowio_kwargs
+        Passed to :class:`flowio.FlowData` (e.g. ``ignore_offset_error=True``).
 
-    Args:
-        filename: Path, binary file handle or FlowData instance. A FlowData instance is not modified and does not share
-            memory with the result.
-        preprocess: If ``True``, additionally store the event data with gain (``$PnG``), log (``$PnE``) and time
-            (``$TIMESTEP``) scaling applied in ``layers["preprocessed"]``. ``X`` and the keywords are not modified.
-            The layer is derived from ``X`` and the keywords, so :func:`write_fcs` does not write it.
-        **flowio_kwargs: Passed to :class:`flowio.FlowData` (e.g. ``ignore_offset_error=True``).
+    Returns
+    -------
+    AnnData object with events as observations and channels as variables.
 
-    Returns:
-        AnnData: AnnData object with events as observations and channels as variables.
+    Raises
+    ------
+    TypeError
+        If FlowIO arguments are given with a FlowData instance.
+    ValueError
+        If the file has no event data.
 
-    Raises:
-        TypeError: If FlowIO arguments are given with a FlowData instance.
-        ValueError: If the file has no event data.
+    Notes
+    -----
+    FlowIO closes file handles after reading them.
     """
     if isinstance(filename, flowio.FlowData):
         if len(flowio_kwargs) > 0:
@@ -96,17 +105,24 @@ def write_fcs(
 
     All checks run before the file is opened, so a failed conversion does not modify an existing file.
 
-    Args:
-        filepath: Path or binary file handle.
-        adata: AnnData object to write. It is not modified.
-        index_channel: Name of a synthetic channel holding the position of each event in ``adata``. It allows mapping
-            events of exported gates back to observations. Use ``None`` to omit it.
-        store_obs: If ``True``, store ``obs`` and ``obs_names`` in the FCS file.
+    Parameters
+    ----------
+    filepath
+        Path or binary file handle.
+    adata
+        AnnData object to write. It is not modified.
+    index_channel
+        Name of a synthetic channel holding the position of each event in ``adata``. It allows mapping events of
+        exported gates back to observations. Use ``None`` to omit it.
+    store_obs
+        If ``True``, store ``obs`` and ``obs_names`` in the FCS file.
 
-    Raises:
-        TypeError: If the event data is not numeric.
-        ValueError: If channel names or keywords are invalid, or the metadata exceeds the size of the FCS TEXT
-            segment.
+    Raises
+    ------
+    TypeError
+        If the event data is not numeric.
+    ValueError
+        If channel names or keywords are invalid, or the metadata exceeds the size of the FCS TEXT segment.
     """
     prepared = prepare_fcs(adata, index_channel=index_channel, store_obs=store_obs)
     if isinstance(filepath, str | os.PathLike):
