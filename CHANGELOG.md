@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning][].
 - **Breaking:** `write_fcs` takes the target file first, following `anndata`'s `write_*` functions: `write_fcs(filepath, adata)`.
 - **Breaking:** renamed the first argument of `read_fcs` from `file` to `filename` and of `write_fcs` from `file` to `filepath`.
 - Project tooling follows the [cookiecutter-scverse][] template.
+- Documentation is hosted on [Read the Docs](https://anndata-fcs.readthedocs.io/) and uses the scverse theme.
 
 ### Added
 

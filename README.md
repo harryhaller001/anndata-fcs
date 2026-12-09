@@ -1,69 +1,67 @@
 # anndata-fcs
 
-![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/harryhaller001/anndata-fcs/testing.yml)
-![PyPI - Version](https://img.shields.io/pypi/v/anndata-fcs)
-![PyPI - License](https://img.shields.io/pypi/l/anndata-fcs)
-![PyPI - Python Version](https://img.shields.io/pypi/pyversions/anndata-fcs)
+[![Tests][badge-tests]][tests]
+[![Documentation][badge-docs]][documentation]
+[![PyPI][badge-pypi]][pypi]
+[![Python versions][badge-python]][pypi]
+[![License][badge-license]][license]
+
+[badge-tests]: https://img.shields.io/github/actions/workflow/status/harryhaller001/anndata-fcs/testing.yml?branch=main
+[badge-docs]: https://app.readthedocs.org/projects/anndata-fcs/badge/
+[badge-pypi]: https://img.shields.io/pypi/v/anndata-fcs
+[badge-python]: https://img.shields.io/pypi/pyversions/anndata-fcs
+[badge-license]: https://img.shields.io/pypi/l/anndata-fcs
 
 Converting between FCS files and `AnnData` objects without losing metadata. Per-channel FCS keywords are stored as `var`
 columns (`$PnS`, `$PnR`, …) and global keywords in `uns["fcs"]`, and `obs` and `var` of `AnnData` objects are embedded
-in FCS files. For reading and writing FCS files, `anndata-fcs` uses the `flowio` package.
+in FCS files. For reading and writing FCS files, `anndata-fcs` uses the [FlowIO][] package.
 
-## Get started
-
-You can install `anndata-fcs` with `uv`:
-
-`uv add anndata-fcs`
-
-## Example
+## Getting started
 
 ```python
 from anndata_fcs import read_fcs, write_fcs
 
-# Read FCS file
 adata = read_fcs("input.fcs")
-
-# Write FCS file
 write_fcs("output.fcs", adata)
 ```
 
-## Development
+Please refer to the [documentation][], in particular the [quickstart][], the [data model][] and the
+[API documentation][].
 
-Clone the repository, install [hatch](https://hatch.pypa.io/) and the git hooks:
+## Installation
 
-```bash
-git clone https://github.com/harryhaller001/anndata-fcs.git
-cd anndata-fcs
-uv tool install hatch
-uvx prek install
-```
-
-Development tasks run in hatch environments defined in `pyproject.toml`:
+Install `anndata-fcs` from [PyPI][]:
 
 ```bash
-# Run unit tests with the newest supported Python version
-hatch test
-
-# Run unit tests with all supported Python versions, with coverage
-hatch test --all --cover
-
-# Run type checks with ty
-hatch check types
-
-# Run linting and formatting
-hatch check --fix
-
-# Build the documentation
-hatch run docs:build
+uv add anndata-fcs  # or: pip install anndata-fcs
 ```
 
-## Dependencies
+For the development version and the dependencies, see the [installation][] section in the docs. To work on
+`anndata-fcs` itself, see the [contributing guide][].
 
-- `flowio>=1.4` (Documentation: https://flowio.readthedocs.io/en/latest)
-- `anndata` (Documentation: https://anndata.readthedocs.io/en/latest)
-- `numpy`
-- `pandas`
+## Release notes
+
+See the [changelog][].
+
+## Contact
+
+For questions and help requests, you can reach out in the [scverse discourse][]. If you found a bug, please use the
+[issue tracker][].
 
 ## License
 
-MIT
+[MIT][license]
+
+[flowio]: https://flowio.readthedocs.io/
+[pypi]: https://pypi.org/project/anndata-fcs
+[license]: https://github.com/harryhaller001/anndata-fcs/blob/main/LICENSE
+[scverse discourse]: https://discourse.scverse.org/
+[issue tracker]: https://github.com/harryhaller001/anndata-fcs/issues
+[tests]: https://github.com/harryhaller001/anndata-fcs/actions/workflows/testing.yml
+[documentation]: https://anndata-fcs.readthedocs.io
+[quickstart]: https://anndata-fcs.readthedocs.io/page/quickstart.html
+[data model]: https://anndata-fcs.readthedocs.io/page/data_model.html
+[installation]: https://anndata-fcs.readthedocs.io/page/installation.html
+[contributing guide]: https://anndata-fcs.readthedocs.io/page/contributing.html
+[changelog]: https://anndata-fcs.readthedocs.io/page/changelog.html
+[api documentation]: https://anndata-fcs.readthedocs.io/page/api.html

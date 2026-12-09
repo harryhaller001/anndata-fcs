@@ -9,7 +9,7 @@ description = "Converting between FCS files and AnnData objects with consistent 
 readme = "README.md"
 license = { file = "LICENSE" }
 maintainers = [ { name = "harryhaller001", email = "harryhaller001@gmail.com" } ]
-authors = [ { name = "harryhaller001", email = "harryhaller001@gmail.com" } ]
+authors = [ { name = "harryhaller001" } ]
 requires-python = ">=3.12"
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -31,7 +31,7 @@ dependencies = [
     # for debug logging (referenced from the issue template)
     "session-info2",
 ]
-urls.Documentation = "https://harryhaller001.github.io/anndata-fcs/"
+urls.Documentation = "https://anndata-fcs.readthedocs.io/"
 urls.Homepage = "https://github.com/harryhaller001/anndata-fcs"
 urls.Source = "https://github.com/harryhaller001/anndata-fcs"
 
@@ -46,13 +46,13 @@ test = [
 doc = [
     "ipykernel",
     "ipython",
-    "ipywidgets",
-    "nbsphinx",
+    "pandas",
+    # for running the tutorial notebooks
     "scanpy>=1.11.5",
-    "sphinx",
-    "sphinx-autoapi",
+    "scverse-doc[full]>=0.5",
+    "scverse-misc[sphinx]>=0.1.8",
     "sphinx-autodoc-typehints",
-    "sphinx-book-theme",
+    "sphinxcontrib-bibtex>=1",
 ]
 typecheck = [
     "pandas-stubs",
@@ -64,12 +64,8 @@ typecheck = [
 build.targets.sdist.exclude = [ "/docs", "/tests/**" ]
 envs.default.installer = "uv"
 envs.default.dependency-groups = [ "dev" ]
-envs.docs.scripts.build = "sphinx-build -M html docs/source docs/_build {args}"
+envs.docs.scripts.build = "sphinx-build -M html docs docs/_build -W {args}"
 envs.docs.scripts.clean = "git clean -fdX -- {args:docs}"
-envs.docs.scripts.doctest = [
-    "sphinx-build -M doctest docs/source docs/_build {args}",
-    "sphinx-build -M coverage docs/source docs/_build {args}",
-]
 envs.docs.scripts.open = "python -m webbrowser -t docs/_build/html/index.html"
 envs.docs.dependency-groups = [ "doc" ]
 envs.hatch-check-code.dependencies = [ "prek" ]
@@ -99,11 +95,12 @@ src = [ "src" ]
 extend-include = [ "*.ipynb" ]
 format.docstring-code-format = true
 lint.select = [ "B", "BLE", "C4", "D", "E", "F", "I", "RUF100", "TID", "UP", "W" ]
+lint.extend-select = [ "D417" ]  # numpy convention disables the check for undocumented parameters
 lint.ignore = [ "B008", "C408", "D100", "D104", "D105", "D107", "D203", "D213", "D400", "D401", "E501", "E731", "E741" ]
 lint.per-file-ignores."*/__init__.py" = [ "F401" ]
 lint.per-file-ignores."docs/*" = [ "I" ]
 lint.per-file-ignores."tests/*" = [ "D" ]
-lint.pydocstyle.convention = "google"
+lint.pydocstyle.convention = "numpy"
 
 [tool.pyproject-fmt]
 column_width = 120
@@ -112,7 +109,7 @@ keep_full_version = false
 max_supported_python = "3.14"
 
 [tool.ty]
-src.include = [ "docs", "src" ]
+src.include = [ "src" ]
 src.exclude = [ "**/*.ipynb" ]
 
 [tool.pytest]

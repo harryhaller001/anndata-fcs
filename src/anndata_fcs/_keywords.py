@@ -56,12 +56,16 @@ class SplitText:
 def parse_channel_keyword(key: str, n_channels: int | None = None) -> tuple[int, str] | None:
     """Parse a per-channel keyword such as ``p12s`` into channel number and suffix (``(12, "s")``).
 
-    Args:
-        key: Keyword in the FlowIO convention (lower case, without ``$``).
-        n_channels: If given, only keywords of channels ``1 <= n <= n_channels`` are per-channel keywords.
+    Parameters
+    ----------
+    key
+        Keyword in the FlowIO convention (lower case, without ``$``).
+    n_channels
+        If given, only keywords of channels ``1 <= n <= n_channels`` are per-channel keywords.
 
-    Returns:
-        tuple[int, str] | None: Channel number (1-based) and suffix, or ``None`` if ``key`` is no per-channel keyword.
+    Returns
+    -------
+    Channel number (1-based) and suffix, or ``None`` if ``key`` is no per-channel keyword.
     """
     match = CHANNEL_KEYWORD_PATTERN.match(key)
     if match is None:
@@ -75,13 +79,17 @@ def parse_channel_keyword(key: str, n_channels: int | None = None) -> tuple[int,
 def split_text(text: Mapping[str, str], n_channels: int) -> SplitText:
     """Split parsed TEXT keywords into structural, per-channel, payload and global keywords.
 
-    Args:
-        text: Keyword/value mapping as parsed by FlowIO (lower case keys without ``$``).
-        n_channels: Number of channels (``$PAR``). ``p<n>...`` keywords are only per-channel keywords when
-            ``1 <= n <= n_channels``, others are global keywords.
+    Parameters
+    ----------
+    text
+        Keyword/value mapping as parsed by FlowIO (lower case keys without ``$``).
+    n_channels
+        Number of channels (``$PAR``). ``p<n>...`` keywords are only per-channel keywords when ``1 <= n <= n_channels``,
+        others are global keywords.
 
-    Returns:
-        SplitText: Classified keywords.
+    Returns
+    -------
+    Classified keywords.
     """
     result = SplitText(channels=[{} for _ in range(n_channels)])
 
@@ -156,8 +164,9 @@ def _check_keyword(key: str, messages: list[str]) -> bool:
 def _check_value(key: str, value: str, messages: list[str]) -> bool:
     """Check whether a keyword value can be written and read back by FlowIO. Appends messages to ``messages``.
 
-    Returns:
-        bool: Whether the keyword is written. Values containing ``$`` are written, although FlowIO removes ``$``.
+    Returns
+    -------
+    Whether the keyword is written. Values containing ``$`` are written, although FlowIO removes ``$``.
     """
     if value == "":
         messages.append(
@@ -188,14 +197,17 @@ def build_metadata(
     ``$PnN``, ``$PnB`` and ``$PnE`` are ignored, since they are set by :func:`flowio.create_fcs`. ``$PnS`` is
     returned separately, because :func:`flowio.create_fcs` silently drops it from the metadata dictionary.
 
-    Args:
-        channels: Per-channel keyword suffix/value mappings, in channel order.
-        global_keywords: Global keywords. Structural keywords are ignored.
+    Parameters
+    ----------
+    channels
+        Per-channel keyword suffix/value mappings, in channel order.
+    global_keywords
+        Global keywords. Structural keywords are ignored.
 
-    Returns:
-        tuple[dict[str, str], list[str], list[str]]: Metadata dictionary, list of ``$PnS`` values (empty string if
-        absent) and descriptions of the information that is lost (keywords that are not written or cannot be read
-        back exactly).
+    Returns
+    -------
+    Metadata dictionary, list of ``$PnS`` values (empty string if absent) and descriptions of the information that is
+    lost (keywords that are not written or cannot be read back exactly).
     """
     metadata: dict[str, str] = {}
     pns_labels: list[str] = []
@@ -264,8 +276,10 @@ def parse_pne(value: str) -> tuple[float, float]:
     As required by FCS 3.1, the invalid value ``f2 = 0`` of a log scaled channel (e.g. ``4,0``) is interpreted as
     ``f2 = 1``. This matches :meth:`flowio.FlowData.as_array`.
 
-    Raises:
-        ValueError: If the value is not of the form ``f1,f2``.
+    Raises
+    ------
+    ValueError
+        If the value is not of the form ``f1,f2``.
     """
     parts = value.split(",")
     try:
@@ -295,16 +309,23 @@ def check_spillover(
     coefficients are given row-wise. Channels which do not exist in the written file (e.g. after subsetting ``var``)
     are removed from the matrix, since FCS 3.1 requires all names to refer to parameters.
 
-    Args:
-        value: Value of the spillover keyword.
-        channel_names: ``$PnN`` values of the written file.
-        keyword: Name of the keyword in the FlowIO convention (e.g. ``spill``), used in messages.
+    Parameters
+    ----------
+    value
+        Value of the spillover keyword.
+    channel_names
+        ``$PnN`` values of the written file.
+    keyword
+        Name of the keyword in the FlowIO convention (e.g. ``spill``), used in messages.
 
-    Warns if the spillover matrix is not invertible (it is still written).
+    Returns
+    -------
+    Value to write (``None`` if it cannot be written) and descriptions of the information that is lost.
 
-    Returns:
-        tuple[str | None, list[str]]: Value to write (``None`` if it cannot be written) and descriptions of the
-        information that is lost.
+    Warns
+    -----
+    FCSConversionWarning
+        If the spillover matrix is not invertible (it is still written).
     """
     label = f"${keyword.upper()}"
     parts = [part.strip() for part in value.split(",")]
