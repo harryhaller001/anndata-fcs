@@ -1,1 +1,5 @@
+* text=auto eol=lf
+
+# FCS files start with an ASCII header and could be misdetected as text
 *.fcs binary
+*.h5ad binary

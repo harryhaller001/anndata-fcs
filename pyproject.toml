@@ -96,3 +96,17 @@ run.omit = [ "*/test/*" ]
 report.exclude_lines = [ "raise" ]
 report.ignore_errors = true
 html.directory = "coverage_report"
+
+[tool.cruft]
+skip = [
+    ".git",
+    "src",
+    "test",
+    "tests",
+    "docs/api.md",
+    "docs/api",
+    "docs/changelog.md",
+    "docs/references.bib",
+    "docs/references.md",
+    "docs/notebooks",
+]
