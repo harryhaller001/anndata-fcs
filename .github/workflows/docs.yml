@@ -3,65 +3,65 @@ name: Documentation (python 3.14)
 # CAVE: this workflow published sphinx docs to github pages, which are public by default!
 
 on:
-
-    release:
-        types: [published]
-    workflow_dispatch:
+  release:
+    types: [published]
+  workflow_dispatch:
 
 concurrency:
-    group: ${{ github.workflow }}-${{ github.ref }}
-    cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
-    docs:
-        # Build docs
-        runs-on: ubuntu-latest
-        steps:
-        -   uses: actions/checkout@v7
+  docs:
+    # Build docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-        -   name: Install uv
-            uses: astral-sh/setup-uv@v7
-            with:
-                enable-cache: true
-                python-version: "3.14"
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          enable-cache: false
+          python-version: "3.14"
 
-        # Install docs dependencies
-        -   name: Install docs dependencies
-            run: |
-                sudo apt-get install -y pandoc
-                uv sync --locked --extra docs
+      # Install docs dependencies
+      - name: Install docs dependencies
+        run: |
+          sudo apt-get install -y pandoc
+          uv tool install hatch
 
+      # Test and build the docs
+      - name: Test and build docs
+        run: |
+          hatch run docs:doctest
+          hatch run docs:build
 
-        # Test and build the docs
-        -   name: Test and build docs
-            run: |
-                uv run python -m sphinx -M doctest ./docs/source ./docs/_build
-                uv run python -m sphinx -M coverage ./docs/source ./docs/_build
-                uv run python -m sphinx -M html ./docs/source ./docs/_build
+      - name: Upload static files as artifact
+        id: deployment
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ./docs/_build/html
 
+  deploy:
+    # Deployment job
+    needs: docs
 
-        -   name: Upload static files as artifact
-            id: deployment
-            uses: actions/upload-pages-artifact@v5
-            with:
-                path: ./docs/_build/html
+    permissions:
+      pages: write
+      id-token: write
 
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
-    deploy:
-        # Deployment job
-        needs: docs
+    runs-on: ubuntu-latest
 
-        permissions:
-            pages: write
-            id-token: write
-
-        environment:
-            name: github-pages
-            url: ${{ steps.deployment.outputs.page_url }}
-
-        runs-on: ubuntu-latest
-
-        steps:
-            -   name: Deploy to GitHub Pages
-                id: deployment
-                uses: actions/deploy-pages@v5
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

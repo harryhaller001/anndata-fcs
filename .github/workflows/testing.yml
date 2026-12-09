@@ -1,71 +1,69 @@
-
 name: Testing package
 
 on:
-    workflow_dispatch:
-    push:
-        branches: [main, 'dev_*']
-    pull_request:
-        branches: [main, 'dev_*']
-        types:  [opened, reopened, synchronize]
-
+  workflow_dispatch:
+  push:
+    branches: [main, "dev_*"]
+  pull_request:
+    branches: [main, "dev_*"]
+    types: [opened, reopened, synchronize]
 
 concurrency:
-    group: ${{ github.workflow }}-${{ github.ref }}
-    cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
+permissions:
+  contents: read
 
 jobs:
-    test:
-        runs-on: ${{ matrix.os }}
-        strategy:
-            fail-fast: false
-            matrix:
-                # For OS support of actions check out:
-                # https://github.com/actions/runner-images/issues/10636
-                include:
-                    -   os: ubuntu-24.04
-                        python: "3.11"
-                    -   os: ubuntu-24.04
-                        python: "3.12"
-                    -   os: ubuntu-24.04
-                        python: "3.13"
-                    -   os: ubuntu-24.04
-                        python: "3.14"
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # For OS support of actions check out:
+        # https://github.com/actions/runner-images/issues/10636
+        include:
+          - os: ubuntu-24.04
+            python: "3.12"
+          - os: ubuntu-24.04
+            python: "3.13"
+          - os: ubuntu-24.04
+            python: "3.14"
 
-        name: ${{ matrix.name }} Python ${{ matrix.python }}
+    name: ${{ matrix.name }} Python ${{ matrix.python }}
 
-        env:
-            OS: ${{ matrix.os }}
-            PYTHON: ${{ matrix.python }}
+    env:
+      OS: ${{ matrix.os }}
+      PYTHON: ${{ matrix.python }}
 
-        steps:
-            -   uses: actions/checkout@v7
-            -   name: Install uv and set the Python version
-                uses: astral-sh/setup-uv@v7
-                with:
-                    python-version: ${{ matrix.python }}
-                    enable-cache: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv and set the Python version
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
 
-            # Install dependencies from freeze
-            -   name: Install dependencies
-                run: |
-                    uv sync --locked --all-extras --dev
+      # Install dependencies from freeze
+      - name: Install dependencies
+        run: |
+          uv sync --group test --group typecheck
 
+      # Linting package
+      - name: Format and Linting
+        run: |
+          uvx ruff check
 
-            # Linting package
-            -   name: Format and Linting
-                run: |
-                    uv run ruff check
+      # Install package from setup.py and static code analysis
+      - name: Static code analysis
+        run: |
+          uv run ty check --python-version=${{ matrix.python }}
 
-
-            # Install package from setup.py and static code analysis
-            -   name: Static code analysis
-                run: |
-                    uv run ty check --python-version=${{ matrix.python }}
-
-
-            # Run unittest on installed package with coverage
-            -   name: Unit testing with pytest
-                run: |
-                    uv run pytest --cov --junitxml=junit.xml -o junit_family=legacy
+      # Run unittest on installed package with coverage
+      - name: Unit testing with pytest
+        run: |
+          uv run coverage run -m pytest --junitxml=junit.xml -o junit_family=legacy
+          uv run coverage report

@@ -1,0 +1,48 @@
+{
+  "template": "https://github.com/scverse/cookiecutter-scverse",
+  "commit": "9e8b824058464b61cf21d17deeaf3778971fe747",
+  "checkout": null,
+  "context": {
+    "cookiecutter": {
+      "project_name": "anndata-fcs",
+      "package_name": "anndata_fcs",
+      "project_description": "Converting between FCS files and AnnData objects with consistent metadata.",
+      "author_full_name": "harryhaller001",
+      "author_email": "harryhaller001@gmail.com",
+      "github_user": "harryhaller001",
+      "github_repo": "anndata-fcs",
+      "license": "MIT License",
+      "ide_integration": false,
+      "issue_categorization": "labels",
+      "_copy_without_render": [
+        ".github/workflows/build.yaml",
+        ".github/workflows/test.yaml",
+        "docs/_templates/autosummary/**.rst"
+      ],
+      "_exclude_on_template_update": [
+        "CHANGELOG.md",
+        "LICENSE",
+        "README.md",
+        "docs/api.md",
+        "docs/api/**",
+        "docs/citation.md",
+        "docs/index.md",
+        "docs/installation.md",
+        "docs/notebooks/example.ipynb",
+        "docs/quickstart.md",
+        "docs/references.bib",
+        "docs/references.md",
+        "src/**",
+        "tests/**"
+      ],
+      "_render_devdocs": false,
+      "_jinja2_env_vars": {
+        "lstrip_blocks": true,
+        "trim_blocks": true
+      },
+      "_template": "https://github.com/scverse/cookiecutter-scverse",
+      "_commit": "9e8b824058464b61cf21d17deeaf3778971fe747"
+    }
+  },
+  "directory": null
+}

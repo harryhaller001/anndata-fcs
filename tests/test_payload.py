@@ -42,7 +42,20 @@ def test_dumps_escapes_fcs_characters() -> None:
         pd.Series(pd.Categorical(["low", "high"], categories=["low", "high"], ordered=True)),
         pd.Series(pd.Categorical([1, 2, 1])),
     ],
-    ids=lambda s: str(s.dtype),
+    ids=[
+        "float64",
+        "float32",
+        "int64",
+        "uint8",
+        "bool",
+        "Int64",
+        "boolean",
+        "string",
+        "object",
+        "category",
+        "category-ordered",
+        "category-int",
+    ],
 )
 def test_series_roundtrip(series: pd.Series) -> None:
     restored = decode_series(json.loads(dumps(encode_series(series))))
