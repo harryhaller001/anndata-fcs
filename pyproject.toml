@@ -4,7 +4,7 @@ requires = [ "hatchling" ]
 
 [project]
 name = "anndata-fcs"
-version = "0.3.0"
+version = "0.3.1"
 description = "Converting between FCS files and AnnData objects with consistent metadata."
 readme = "README.md"
 license = { file = "LICENSE" }

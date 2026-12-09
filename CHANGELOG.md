@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning][].
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-09
+
 ### Changed
 
 - **Breaking:** `write_fcs` takes the target file first, following `anndata`'s `write_*` functions: `write_fcs(filepath, adata)`.
@@ -85,7 +87,8 @@ Rework of the package around reading and writing FCS files with consistent metad
 - Conversion between `flowio.FlowData` and `AnnData` objects.
 - Polygon gating and scatter plots.
 
-[unreleased]: https://github.com/harryhaller001/anndata-fcs/compare/0.3.0...HEAD
+[unreleased]: https://github.com/harryhaller001/anndata-fcs/compare/0.3.1...HEAD
+[0.3.1]: https://github.com/harryhaller001/anndata-fcs/compare/0.3.0...0.3.1
 [0.3.0]: https://github.com/harryhaller001/anndata-fcs/compare/0.2.1...0.3.0
 [0.2.1]: https://github.com/harryhaller001/anndata-fcs/compare/0.2.0...0.2.1
 [0.2.0]: https://github.com/harryhaller001/anndata-fcs/compare/0.1.1...0.2.0

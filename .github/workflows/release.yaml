@@ -11,6 +11,12 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/anndata-fcs/
+    permissions:
+      contents: read
+      id-token: write # Required for PyPI trusted publishing
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,8 +36,7 @@ jobs:
       - name: Check package
         run: uvx twine check --strict dist/*
 
-      # Publish package to pypi
-      # - name: Publish package
-      #   run: uv publish
-      #   env:
-      #     UV_PUBLISH_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+      # Publish package to PyPI via trusted publishing
+      - name: Publish package
+        if: github.event_name == 'release'
+        run: uv publish --trusted-publishing always
