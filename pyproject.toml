@@ -131,7 +131,7 @@ testpaths = [ "tests" ]
 run.source = [ "anndata_fcs" ]
 run.omit = [ "**/test_*.py" ]
 run.patch = [ "subprocess" ]
-report.exclude_lines = [ "raise" ]
+report.exclude_also = [ "if TYPE_CHECKING:", "raise NotImplementedError" ]
 report.ignore_errors = true
 html.directory = "coverage_report"
 

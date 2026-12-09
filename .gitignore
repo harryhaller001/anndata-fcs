@@ -25,6 +25,7 @@ __pycache__/
 /.coverage*
 /coverage_report/
 coverage.xml
+junit.xml
 
 # docs
 /docs/generated/

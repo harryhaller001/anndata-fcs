@@ -33,6 +33,10 @@ jobs:
 
     name: ${{ matrix.name }} Python ${{ matrix.python }}
 
+    permissions:
+      contents: read
+      id-token: write # Required for Codecov uploads via OIDC
+
     env:
       OS: ${{ matrix.os }}
       PYTHON: ${{ matrix.python }}
@@ -67,3 +71,25 @@ jobs:
         run: |
           uv run coverage run -m pytest --junitxml=junit.xml -o junit_family=legacy
           uv run coverage report
+          uv run coverage xml
+
+      # Upload coverage and test results to Codecov. Pull requests from forks get no
+      # OIDC token and upload tokenless instead.
+      - name: Upload coverage to Codecov
+        if: ${{ !cancelled() }}
+        uses: codecov/codecov-action@2320916714171c258d01dbd81040d64d798c6f8e # v7.1.1
+        with:
+          use_oidc: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) }}
+          files: coverage.xml
+          disable_search: true
+          flags: py${{ matrix.python }}
+
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: codecov/codecov-action@2320916714171c258d01dbd81040d64d798c6f8e # v7.1.1
+        with:
+          use_oidc: ${{ !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork) }}
+          report_type: test_results
+          files: junit.xml
+          disable_search: true
+          flags: py${{ matrix.python }}

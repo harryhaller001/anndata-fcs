@@ -1,12 +1,14 @@
 # anndata-fcs
 
 [![Tests][badge-tests]][tests]
+[![Coverage][badge-coverage]][coverage]
 [![Documentation][badge-docs]][documentation]
 [![PyPI][badge-pypi]][pypi]
 [![Python versions][badge-python]][pypi]
 [![License][badge-license]][license]
 
 [badge-tests]: https://img.shields.io/github/actions/workflow/status/harryhaller001/anndata-fcs/testing.yml?branch=main
+[badge-coverage]: https://codecov.io/gh/harryhaller001/anndata-fcs/branch/main/graph/badge.svg
 [badge-docs]: https://app.readthedocs.org/projects/anndata-fcs/badge/
 [badge-pypi]: https://img.shields.io/pypi/v/anndata-fcs
 [badge-python]: https://img.shields.io/pypi/pyversions/anndata-fcs
@@ -58,6 +60,7 @@ For questions and help requests, you can reach out in the [scverse discourse][].
 [scverse discourse]: https://discourse.scverse.org/
 [issue tracker]: https://github.com/harryhaller001/anndata-fcs/issues
 [tests]: https://github.com/harryhaller001/anndata-fcs/actions/workflows/testing.yml
+[coverage]: https://codecov.io/gh/harryhaller001/anndata-fcs
 [documentation]: https://anndata-fcs.readthedocs.io
 [quickstart]: https://anndata-fcs.readthedocs.io/page/quickstart.html
 [data model]: https://anndata-fcs.readthedocs.io/page/data_model.html
