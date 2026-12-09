@@ -399,7 +399,7 @@ def _check_unsupported_slots(adata: AnnData) -> None:
     if adata.raw is not None:
         warn(
             "raw cannot be stored in FCS files and is dropped, only X is written. "
-            "Use 'write_fcs(adata.raw.to_adata(), ...)' to write raw."
+            "Use 'write_fcs(..., adata.raw.to_adata())' to write raw."
         )
 
     dropped = [

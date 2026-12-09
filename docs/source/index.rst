@@ -30,7 +30,7 @@ For reading and writing FCS files, ``anndata-fcs`` uses the ``flowio`` package.
     from anndata_fcs import read_fcs, write_fcs
 
     adata = read_fcs("sample.fcs")
-    write_fcs(adata, "copy.fcs")
+    write_fcs("copy.fcs", adata)
 
 See :ref:`data_model` for the layout.
 
@@ -60,6 +60,11 @@ If you found a bug, please use the `Issue tracker <https://github.com/harryhalle
 
     install
     data_model
+
+.. toctree::
+    :caption: Tutorials
+    :maxdepth: 4
+
     vignette
     citeseq
 

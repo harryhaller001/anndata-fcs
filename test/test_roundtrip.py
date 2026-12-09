@@ -120,7 +120,7 @@ def test_anndata_roundtrip_twice(adata_annotated: AnnData) -> None:
 
 def test_anndata_roundtrip_file(adata_annotated: AnnData, tmp_path: os.PathLike) -> None:
     path = os.path.join(tmp_path, "citeseq.fcs")
-    write_fcs(adata_annotated, path)
+    write_fcs(path, adata_annotated)
 
     _assert_same_anndata(read_fcs(path), adata_annotated)
 

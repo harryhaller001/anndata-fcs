@@ -10,7 +10,7 @@ from anndata_fcs._schema import DEFAULT_INDEX_CHANNEL
 
 
 def read_fcs(
-    file: str | os.PathLike[str] | IO[bytes] | flowio.FlowData,
+    filename: str | os.PathLike[str] | IO[bytes] | flowio.FlowData,
     *,
     preprocess: bool = False,
     **flowio_kwargs: Any,
@@ -36,7 +36,7 @@ def read_fcs(
         FlowIO closes file handles after reading them.
 
     Args:
-        file: Path, binary file handle or FlowData instance. A FlowData instance is not modified and does not share
+        filename: Path, binary file handle or FlowData instance. A FlowData instance is not modified and does not share
             memory with the result.
         preprocess: If ``True``, additionally store the event data with gain (``$PnG``), log (``$PnE``) and time
             (``$TIMESTEP``) scaling applied in ``layers["preprocessed"]``. ``X`` and the keywords are not modified.
@@ -50,17 +50,17 @@ def read_fcs(
         TypeError: If FlowIO arguments are given with a FlowData instance.
         ValueError: If the file has no event data.
     """
-    if isinstance(file, flowio.FlowData):
+    if isinstance(filename, flowio.FlowData):
         if len(flowio_kwargs) > 0:
             raise TypeError("FlowIO arguments cannot be used with a FlowData instance.")
-        return fcs_to_anndata(file, preprocess=preprocess, owns_events=False)
+        return fcs_to_anndata(filename, preprocess=preprocess, owns_events=False)
     # The FlowData instance is not accessible to the caller, so its event buffer is used without copying
-    return fcs_to_anndata(flowio.FlowData(file, **flowio_kwargs), preprocess=preprocess, owns_events=True)
+    return fcs_to_anndata(flowio.FlowData(filename, **flowio_kwargs), preprocess=preprocess, owns_events=True)
 
 
 def write_fcs(
+    filepath: str | os.PathLike[str] | IO[bytes],
     adata: AnnData,
-    file: str | os.PathLike[str] | IO[bytes],
     *,
     index_channel: str | None = DEFAULT_INDEX_CHANNEL,
     store_obs: bool = True,
@@ -81,7 +81,7 @@ def write_fcs(
       namespace, which are restored by :func:`read_fcs`.
 
     Only ``X`` is written. To write ``raw`` (e.g. counts of a scanpy object), use
-    ``write_fcs(adata.raw.to_adata(), ...)``.
+    ``write_fcs(..., adata.raw.to_adata())``.
 
     Information that cannot be stored (``raw``, ``layers`` except ``layers["preprocessed"]``, ``obsm``, ``obsp``,
     ``varm``, ``varp``, ``uns`` entries other than ``uns["fcs"]``, unsupported column dtypes, keywords that cannot be
@@ -92,13 +92,13 @@ def write_fcs(
 
         with warnings.catch_warnings():
             warnings.simplefilter("error", FCSConversionWarning)
-            write_fcs(adata, "out.fcs")
+            write_fcs("out.fcs", adata)
 
     All checks run before the file is opened, so a failed conversion does not modify an existing file.
 
     Args:
+        filepath: Path or binary file handle.
         adata: AnnData object to write. It is not modified.
-        file: Path or binary file handle.
         index_channel: Name of a synthetic channel holding the position of each event in ``adata``. It allows mapping
             events of exported gates back to observations. Use ``None`` to omit it.
         store_obs: If ``True``, store ``obs`` and ``obs_names`` in the FCS file.
@@ -109,13 +109,13 @@ def write_fcs(
             segment.
     """
     prepared = prepare_fcs(adata, index_channel=index_channel, store_obs=store_obs)
-    if isinstance(file, str | os.PathLike):
-        with open(file, "wb") as handle:
+    if isinstance(filepath, str | os.PathLike):
+        with open(filepath, "wb") as handle:
             prepared.write(handle)
-    elif file.seekable() and file.tell() == 0:
-        prepared.write(file)
+    elif filepath.seekable() and filepath.tell() == 0:
+        prepared.write(filepath)
     else:
         # flowio.create_fcs writes from position 0 of a seekable handle
         buffer = io.BytesIO()
         prepared.write(buffer)
-        file.write(buffer.getbuffer())
+        filepath.write(buffer.getbuffer())

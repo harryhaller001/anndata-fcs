@@ -99,7 +99,7 @@ error instead, turn the warning into an exception:
 
     with warnings.catch_warnings():
         warnings.simplefilter("error", FCSConversionWarning)
-        write_fcs(adata, "out.fcs")
+        write_fcs("out.fcs", adata)
 
 .. warning::
 

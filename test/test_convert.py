@@ -284,7 +284,7 @@ def test_write_fcs_originality(int_fdata: flowio.FlowData) -> None:
     assert fdata.text["last_modified"] != "01-JAN-2000 00:00:00.00"
 
     handle = io.BytesIO()
-    write_fcs(adata, handle)
+    write_fcs(handle, adata)
     assert b"$ORIGINALITY/DataModified/" in handle.getvalue()
 
 
@@ -523,7 +523,7 @@ def test_text_size_bound(adata_annotated: AnnData) -> None:
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(_convert, "_check_text_size", record)
         handle = io.BytesIO()
-        write_fcs(adata_annotated, handle)
+        write_fcs(handle, adata_annotated)
     header = handle.getvalue()[:58].decode()
     text_size = int(header[18:26]) - int(header[10:18]) + 1
     assert text_size <= sizes[0] < text_size + 512 + 64 * (adata_annotated.n_vars + 1)

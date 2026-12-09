@@ -145,6 +145,6 @@ def int_fdata(int_fcs_bytes: bytes) -> flowio.FlowData:
 def to_flowdata(adata: AnnData, **options) -> flowio.FlowData:
     """Write ``adata`` with :func:`anndata_fcs.write_fcs` and parse the result with FlowIO."""
     handle = io.BytesIO()
-    write_fcs(adata, handle, **options)
+    write_fcs(handle, adata, **options)
     handle.seek(0)
     return flowio.FlowData(handle)

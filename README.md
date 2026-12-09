@@ -26,7 +26,7 @@ from anndata_fcs import read_fcs, write_fcs
 adata = read_fcs("input.fcs")
 
 # Write FCS file
-write_fcs(adata, "output.fcs")
+write_fcs("output.fcs", adata)
 ```
 
 

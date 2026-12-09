@@ -40,10 +40,10 @@ def test_write_fcs(adata: AnnData, tmp_path: os.PathLike, monkeypatch: pytest.Mo
     # $LAST_MODIFIED is the only non-deterministic keyword
     monkeypatch.setattr(_convert, "_now", lambda: datetime(2026, 1, 2, 3, 4, 5))
     path = os.path.join(tmp_path, "out.fcs")
-    write_fcs(adata, path)
+    write_fcs(path, adata)
 
     handle = io.BytesIO()
-    write_fcs(adata, handle)
+    write_fcs(handle, adata)
 
     with open(path, "rb") as file:
         assert file.read() == handle.getvalue()
@@ -65,7 +65,7 @@ def test_warnings_point_to_caller(adata: AnnData) -> None:
     adata.obs["time"] = pd.Timestamp("2020-01-01")
     adata.uns["fcs"] = {"text": {"com": ""}}
     with pytest.warns(FCSConversionWarning) as record:
-        write_fcs(adata, io.BytesIO())
+        write_fcs(io.BytesIO(), adata)
     # Warnings from different internal call depths: slots, payload and keywords
     assert len(record) == 3
     assert {warning.filename for warning in record} == {__file__}
@@ -76,11 +76,11 @@ def test_write_fcs_handle_position(adata: AnnData, monkeypatch: pytest.MonkeyPat
     # $LAST_MODIFIED is the only non-deterministic keyword
     monkeypatch.setattr(_convert, "_now", lambda: datetime(2026, 1, 2, 3, 4, 5))
     expected = io.BytesIO()
-    write_fcs(adata, expected)
+    write_fcs(expected, adata)
 
     handle = io.BytesIO()
     handle.write(b"prefix")
-    write_fcs(adata, handle)
+    write_fcs(handle, adata)
     assert handle.getvalue() == b"prefix" + expected.getvalue()
 
 
@@ -93,6 +93,6 @@ def test_write_fcs_does_not_truncate_on_error(adata: AnnData, tmp_path: os.PathL
     with warnings.catch_warnings():
         warnings.simplefilter("error", FCSConversionWarning)
         with pytest.raises(FCSConversionWarning, match="obsm"):
-            write_fcs(adata, path)
+            write_fcs(path, adata)
     with open(path, "rb") as file:
         assert file.read() == b"existing"
