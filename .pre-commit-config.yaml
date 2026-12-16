@@ -15,7 +15,7 @@ repos:
         exclude: ^\.cruft\.json$ # inconsistent indentation with cruft - file never to be modified manually.
         groups: [format]
   - repo: https://github.com/jolars/panache-pre-commit
-    rev: 4822c73a9465f72c7a64ef436c25b15115514c9e # frozen: v3.20.0
+    rev: 7702c4e1a97c0d23f7822756b0e5778b56b94649 # frozen: v3.20.1
     hooks:
       - id: panache-format
         groups: [format]
